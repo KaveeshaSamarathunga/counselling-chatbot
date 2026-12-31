@@ -1,0 +1,10 @@
+{
+  "country": "Sri Lanka",
+  "checked_on": "2026-12-31 (web search only - confirm each number again before you submit)",
+  "contacts": [
+    {"name": "National Mental Health Helpline (NIMH)", "number": "1926", "source": "https://findahelpline.com/organizations/1926-national-mental-health-helpline"},
+    {"name": "CCCline", "number": "1333", "source": "https://www.therapyroute.com/article/suicide-hotlines-and-crisis-lines-in-sri-lanka"},
+    {"name": "Suwa Seriya ambulance", "number": "1990", "source": "https://www.therapyroute.com/article/suicide-hotlines-and-crisis-lines-in-sri-lanka"},
+    {"name": "Police emergency", "number": "119", "source": "https://www.therapyroute.com/article/suicide-hotlines-and-crisis-lines-in-sri-lanka"}
+  ]
+}

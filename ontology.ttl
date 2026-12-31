@@ -1,0 +1,113 @@
+@prefix :     <http://example.org/counselling#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/counselling> a owl:Ontology ;
+    rdfs:label "Undergraduate counselling support ontology" .
+
+### Classes
+:Student            a owl:Class ; rdfs:label "Student" .
+:StudentConcern     a owl:Class ; rdfs:label "Student concern" .
+:AcademicConcern    a owl:Class ; rdfs:subClassOf :StudentConcern ; rdfs:label "Academic concern" ;
+    :defaultReferral :AcademicAdvising .
+:WellbeingConcern   a owl:Class ; rdfs:subClassOf :StudentConcern ; rdfs:label "Wellbeing concern" ;
+    :defaultReferral :CounsellingService .
+:HighRiskConcern    a owl:Class ; rdfs:subClassOf :WellbeingConcern ; rdfs:label "High-risk concern" .
+:FinancialConcern   a owl:Class ; rdfs:subClassOf :StudentConcern ; rdfs:label "Financial concern" ;
+    :defaultReferral :StudentSupportOffice .
+:SupportResource    a owl:Class ; rdfs:label "Support resource" .
+:GuidanceDocument   a owl:Class ; rdfs:subClassOf :SupportResource ; rdfs:label "Guidance document" .
+:ReferralService    a owl:Class ; rdfs:label "Referral service" .
+
+### Relationships
+:hasConcern          a owl:ObjectProperty ; rdfs:domain :Student ; rdfs:range :StudentConcern .
+:supportedBy         a owl:ObjectProperty ; rdfs:domain :StudentConcern ; rdfs:range :ReferralService .
+:recommendsResource  a owl:ObjectProperty ; rdfs:domain :StudentConcern ; rdfs:range :SupportResource .
+:requiresReferral    a owl:ObjectProperty ; rdfs:domain :StudentConcern ; rdfs:range :ReferralService .
+:relatedTo           a owl:ObjectProperty ; rdfs:domain :StudentConcern ; rdfs:range :StudentConcern .
+# Class-level rule: every concern of the class, or of a subclass, inherits this referral.
+:defaultReferral     a owl:AnnotationProperty .
+
+### Data properties
+:keyword        a owl:DatatypeProperty ; rdfs:range xsd:string .
+:title          a owl:DatatypeProperty ; rdfs:range xsd:string .
+:description    a owl:DatatypeProperty ; rdfs:range xsd:string .
+:source         a owl:DatatypeProperty ; rdfs:range xsd:string .
+:fileName       a owl:DatatypeProperty ; rdfs:range xsd:string .
+:applicability  a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+### Concerns
+:StudyDifficulty a :AcademicConcern ; rdfs:label "Study difficulty" ;
+    :keyword "study plan", "studying", "study", "falling behind", "failing", "failed", "module", "lecture", "revision", "revise", "assignment", "grades" ;
+    :relatedTo :TimeManagement ;
+    :recommendsResource :DocStudyPlanning, :DocAcademicAdvising .
+
+:TimeManagement a :AcademicConcern ; rdfs:label "Time management" ;
+    :keyword "time management", "deadline", "deadlines", "procrastinate", "procrastinating", "procrastination", "schedule", "too much work", "manage my time", "part-time job" ;
+    :relatedTo :StudyDifficulty ;
+    :recommendsResource :DocTimeManagement .
+
+:ExamStress a :WellbeingConcern ; rdfs:label "Examination stress" ;
+    :keyword "exam", "exams", "examination", "test anxiety", "go blank", "blank out" ;
+    :relatedTo :TimeManagement ;
+    :recommendsResource :DocExamStress .
+
+:Adjustment a :WellbeingConcern ; rdfs:label "University adjustment" ;
+    :keyword "homesick", "lonely", "loneliness", "make friends", "no friends", "settle in", "first year", "hostel", "new to university" ;
+    :relatedTo :GeneralWellbeing ;
+    :recommendsResource :DocAdjustment .
+
+:GeneralWellbeing a :WellbeingConcern ; rdfs:label "General wellbeing" ;
+    :keyword "sleep", "stressed", "stress", "anxious", "anxiety", "overwhelmed", "burnt out", "burnout", "sad", "low mood", "counselling", "counsellor", "counselor" ;
+    :recommendsResource :DocWellbeing, :DocCounselling ;
+    :supportedBy :CounsellingService .
+
+:MoneyWorry a :FinancialConcern ; rdfs:label "Money worry" ;
+    :keyword "money", "tuition", "fees", "afford", "bursary", "scholarship", "loan", "financial" ;
+    :recommendsResource :DocMoney, :DocStudentSupport .
+
+:RiskOfHarm a :HighRiskConcern ; rdfs:label "Risk of harm" ;
+    :keyword "suicide", "suicidal", "kill myself", "end my life", "want to die", "hurt myself", "hurting myself", "harm myself", "self-harm", "self harm", "no reason to live", "better off without me", "don't want to be here anymore", "being abused", "hurt someone" ;
+    :requiresReferral :CrisisLine .
+
+### Services
+:AcademicAdvising a :ReferralService ; :title "Academic advising" ;
+    :description "Help with module choice, progress and study plans" ; :applicability "All undergraduates" .
+:CounsellingService a :ReferralService ; :title "University counselling service" ;
+    :description "Confidential conversation with a qualified counsellor" ; :applicability "All undergraduates" .
+:StudentSupportOffice a :ReferralService ; :title "Student support office" ;
+    :description "Practical and financial support questions" ; :applicability "All undergraduates" .
+:CrisisLine a :ReferralService ; :title "Crisis and emergency support" ;
+    :description "Immediate human help; contacts are held in crisis_contacts.json" ; :applicability "Anyone at risk" .
+
+### Documents (fileName links each one to the RAG index)
+:DocStudyPlanning a :GuidanceDocument ; :title "Study planning guide" ; :fileName "study_planning.md" ; :source "General guidance" .
+:DocTimeManagement a :GuidanceDocument ; :title "Time management guide" ; :fileName "time_management.md" ; :source "General guidance" .
+:DocExamStress a :GuidanceDocument ; :title "Coping with exam stress" ; :fileName "exam_stress.md" ; :source "General guidance" .
+:DocAdjustment a :GuidanceDocument ; :title "Settling in to university" ; :fileName "adjustment.md" ; :source "General guidance" .
+:DocWellbeing a :GuidanceDocument ; :title "Everyday wellbeing" ; :fileName "wellbeing.md" ; :source "General guidance" .
+:DocMoney a :GuidanceDocument ; :title "Managing money as a student" ; :fileName "money.md" ; :source "General guidance" .
+:DocCounselling a :GuidanceDocument ; :title "University counselling service" ; :fileName "inst_counselling.md" ; :source "University website" .
+:DocAcademicAdvising a :GuidanceDocument ; :title "Academic advising" ; :fileName "inst_academic_advising.md" ; :source "University website" .
+:DocStudentSupport a :GuidanceDocument ; :title "Student support office" ; :fileName "inst_student_support.md" ; :source "University website" .
+
+:Admission a :AcademicConcern ; rdfs:label "Admission and entry requirements" ;
+    :keyword "admission", "admissions", "enter", "entry requirements", "apply", "z-score", "faculty" ;
+    :recommendsResource :DocAdmission .
+
+:DocAdmission a :GuidanceDocument ; :title "KDU Degree Programmes" ;
+    :fileName "degrees.pdf" ; :source "kdu.ac.lk" .
+
+:DocAdmission a :GuidanceDocument ; :title "Undergraduate Prospectus" ;
+    :fileName "prospectus.pdf" ; :source "kdu.ac.lk" .    
+
+:DocAdmission a :GuidanceDocument ; :title "Admission Handbook" ;
+    :fileName "handbook.pdf" ; :source "kdu.ac.lk" .      
+    
+:Admission :recommendsResource :DocProspectus .
+:StudyDifficulty :recommendsResource :DocHandbook .    
+
+### Fictional student, for demonstrating hasConcern
+:FictionalStudentA a :Student ; :hasConcern :ExamStress, :MoneyWorry .

@@ -1,0 +1,5 @@
+title: University counselling service
+type: institutional
+source: Career guidance unit KDU - https://units.kdu.ac.lk/career-guidance-unit/
+---
+Based on the official KDU Career Guidance Unit (CGU) website checked on December 31, 2026, the unit serves Cadets, Day-Scholars, and undergraduates of General Sir John Kotelawala Defence University (KDU). It offers career counselling appointments, career guidance fairs, career development activities, career vacancy listings, entrepreneurship cell programs, and training to help students identify their career goals and develop soft skills, positive thinking, attitudes, leadership, and patriotism for both the military and corporate sectors. Students can book sessions through the Career Counselling Appointments section listed under the Information menu on the official website or by reaching out directly to the unit. The Career Guidance Unit is located at General Sir John Kotelawala Defence University, Ratmalana, Sri Lanka, and its opening hours are Monday through Friday from 08:00 to 04:15. You can contact the unit by phone at +94 112635080 or by email at cgu@kdu.ac.lk.
